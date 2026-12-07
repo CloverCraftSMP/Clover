@@ -45,6 +45,14 @@ repositories {
     maven("https://maven.isxander.dev/releases")
 }
 
+fabricApi {
+    configureDataGeneration {
+        client = false
+        createSourceSet = true
+        modId = property("mod.id") as String
+    }
+}
+
 dependencies {
     /**
      * Fetches only the required Fabric API modules to not waste time downloading all of them for each version.
@@ -56,14 +64,18 @@ dependencies {
 
     logger.lifecycle("Building for Stonecutter Version: '${sc.current.version}' (Parsed: '${sc.current.parsed.value}')")
 
-    fun resolveModsModrinth(vararg mods: String, runtime: Boolean = true) {
+    fun resolveModsModrinth(vararg mods: String, runtime: Boolean = true, datagenOnly: Boolean = false) {
         for (it in mods) {
             val dep = fletchingTable.modrinth(it, sc.current.version)
             if (dep != null) {
                 logger.lifecycle("Resolved $it for ${sc.current.version}")
                 val remappedDep = dependencies.create(dep)
-                modCompileOnly(remappedDep)
-                if (runtime) modLocalRuntime(remappedDep)
+                if (datagenOnly) {
+                    "modDatagenRuntimeOnly"(remappedDep)
+                } else {
+                    modCompileOnly(remappedDep)
+                    if (runtime) modLocalRuntime(remappedDep)
+                }
             } else {
                 logger.error("FAILED to resolve Modrinth mod '$it' for version '${sc.current.version}'")
             }
@@ -106,6 +118,7 @@ dependencies {
         modCompileOnly("com.blamejared.crafttweaker:CraftTweaker-fabric-1.21.1:${property("deps.crafttweaker")}")
     }
 
+    resolveModsModrinth("drops-backport", "unified-api", datagenOnly = true)
     resolveModsModrinth("status", "simple-copper-pipes", runtime = false)
 
     include(modImplementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${property("deps.mixin_squared")}")!!)!!)
@@ -139,12 +152,6 @@ loom {
         generateRunConfig = true
         runDirectory = rootProject.file("run")
         jvmArguments.add("-Dmixin.debug.export=true") // Exports transformed classes for debugging)
-    }
-}
-
-fabricApi {
-    configureDataGeneration {
-        client = false
     }
 }
 
