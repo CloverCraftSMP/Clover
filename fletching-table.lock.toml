@@ -14,6 +14,13 @@ result = [
   "maven.modrinth:FkbDiLgR:SMLsIJmB"
 ]
 
+[[drops-backport]]
+key = { platform = "modrinth", versions = [ "26.1.2" ], loaders = [ "FABRIC" ] }
+result = [
+  # https://modrinth.com/project/dSuQn00p/version/CecSK1XW
+  "maven.modrinth:dSuQn00p:CecSK1XW"
+]
+
 [[fabric-api]]
 key = { platform = "modrinth", versions = [ "1.21.1" ], loaders = [ "FABRIC" ] }
 result = [
@@ -89,6 +96,13 @@ key = { platform = "modrinth", versions = [ "1.21.1" ], loaders = [ "FABRIC" ] }
 result = [
   # https://modrinth.com/project/die1AF7i/version/ztNu3GtG
   "maven.modrinth:die1AF7i:ztNu3GtG"
+]
+
+[[unified-api]]
+key = { platform = "modrinth", versions = [ "26.1.2" ], loaders = [ "FABRIC" ] }
+result = [
+  # https://modrinth.com/project/vWUn8M9s/version/E6xdQoN5
+  "maven.modrinth:vWUn8M9s:E6xdQoN5"
 ]
 
 [[vanillabackport]]
