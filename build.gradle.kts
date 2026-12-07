@@ -109,7 +109,7 @@ dependencies {
     }
 
     if (sc.current.version >= "26.1.2") {
-        resolveModsModrinth("drops-backport", "unified-api")
+        resolveModsModrinth("drops-backport", "unified-api", runtime = false)
     }
 
     resolveModsModrinth("status", "simple-copper-pipes", runtime = false)

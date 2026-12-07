@@ -470,7 +470,13 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
         //? }
 
         // Misc
-        r.in("misc").cut("string", 9, "cobweb");
+        Recipes misc = r.in("misc");
+        misc.cut("string", 9, "cobweb");
+
+        // straw beds
+        //? if >= 26.1 {
+        misc.cut("straw_bed", 1, "hay_block");
+        //? }
     }
 
     private record Family(String name, String namespace, Map<String, String> vars, boolean blockTier, Map<String, List<String>> inputAliases) {
