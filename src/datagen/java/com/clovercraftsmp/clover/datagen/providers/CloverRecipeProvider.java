@@ -36,6 +36,8 @@ import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import static com.clovercraftsmp.clover.util.filter.FilterRecipeIds.*;
+
 //? if >= 26.1 {
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -47,7 +49,6 @@ import net.minecraft.SharedConstants;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.util.datafix.fixes.References;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 //? }
 
 //? if <= 1.21.1 {
@@ -62,11 +63,6 @@ import net.minecraft.world.item.ItemStack;
 
 @SuppressWarnings("CommentedOutCode")
 public class CloverRecipeProvider extends FabricRecipeProvider {
-    public static final Identifier FILTER_VERIFICATION = Clover.id("filters/filter_verification");
-    public static final Identifier FILTER_COMBINATION = Clover.id("filters/filter_combination");
-    public static final Identifier FILTER_TUTORIAL = Clover.id("filters/item_filter_tutorial");
-
-    public static final Identifier FILTER_TUTORIAL_ITEM = Clover.id("item_filter_tutorial_item");
 
     @SuppressWarnings({"AccessStaticViaInstance", "RedundantSuppression"})
     private static void generate(HolderLookup.Provider registries, RecipeOutput output, @Nullable RecipeOutput dropsBackportOutput, RecipeProvider provider) {

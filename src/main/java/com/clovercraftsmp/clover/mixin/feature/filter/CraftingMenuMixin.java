@@ -1,7 +1,7 @@
 package com.clovercraftsmp.clover.mixin.feature.filter;
 
-import com.clovercraftsmp.clover.datagen.providers.CloverRecipeProvider;
 import com.clovercraftsmp.clover.util.filter.Filter;
+import com.clovercraftsmp.clover.util.filter.FilterRecipeIds;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -90,8 +90,8 @@ public class CraftingMenuMixin {
             Operation<ItemStack> original,
             @Share("recipe") LocalRef<Identifier> share
     ) {
-        if (share.get().equals(CloverRecipeProvider.FILTER_VERIFICATION)) return filterVerification(recipeInput);
-        if (share.get().equals(CloverRecipeProvider.FILTER_COMBINATION)) return filterCombination(recipeInput);
+        if (share.get().equals(FilterRecipeIds.FILTER_VERIFICATION)) return filterVerification(recipeInput);
+        if (share.get().equals(FilterRecipeIds.FILTER_COMBINATION)) return filterCombination(recipeInput);
         return original.call(instance, recipeInput);
     }
     //? }
@@ -108,8 +108,8 @@ public class CraftingMenuMixin {
     ) {
         Player player = playerShare.get();
         if (!(player instanceof ServerPlayer)) return original.call(instance, recipeInput, provider);
-        if (share.get().equals(CloverRecipeProvider.FILTER_VERIFICATION)) return filterVerification(recipeInput);
-        if (share.get().equals(CloverRecipeProvider.FILTER_COMBINATION)) return filterCombination(recipeInput);
+        if (share.get().equals(FilterRecipeIds.FILTER_VERIFICATION)) return filterVerification(recipeInput);
+        if (share.get().equals(FilterRecipeIds.FILTER_COMBINATION)) return filterCombination(recipeInput);
         return original.call(instance, recipeInput, provider);
     }
     *///? }
