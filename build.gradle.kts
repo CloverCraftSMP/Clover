@@ -40,7 +40,9 @@ val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releas
 repositories {
     mavenLocal()
     maven("https://maven.quiltmc.org/repository/release") { name = "Quilt" }
-    maven("https://maven.bawnorton.com/releases")
+    maven("https://maven.bawnorton.com/releases") {
+        content { includeGroupByRegex("com.github.bawnorton.*") }
+    }
     maven("https://maven.blamejared.com")
     maven("https://maven.isxander.dev/releases")
 }
