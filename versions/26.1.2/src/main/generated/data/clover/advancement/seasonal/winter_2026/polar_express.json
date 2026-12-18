@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/sleigh_ride",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Enter a minecart in a biome where snow doesn't collect, exit it in a biome where it *does* collect at least 500 blocks away, then ring a bell.",
+      "translate": "advancements.clover.seasonal.winter_2026.polar_express.description"
+    },
+    "icon": {
+      "id": "minecraft:minecart"
+    },
+    "title": {
+      "fallback": "The Polar Express",
+      "translate": "advancements.clover.seasonal.winter_2026.polar_express.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

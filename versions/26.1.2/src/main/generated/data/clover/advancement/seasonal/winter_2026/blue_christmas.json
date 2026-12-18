@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/winter_wonderland",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Sprint across 500 blocks of blue ice.",
+      "translate": "advancements.clover.seasonal.winter_2026.blue_christmas.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:blue_ice"
+    },
+    "title": {
+      "fallback": "Blue Christmas",
+      "translate": "advancements.clover.seasonal.winter_2026.blue_christmas.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/substitute_santa",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Give a netherite ingot to another player.",
+      "translate": "advancements.clover.seasonal.winter_2026.merry_christmas.description"
+    },
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "fallback": "We Wish You a Merry Christmas...",
+      "translate": "advancements.clover.seasonal.winter_2026.merry_christmas.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

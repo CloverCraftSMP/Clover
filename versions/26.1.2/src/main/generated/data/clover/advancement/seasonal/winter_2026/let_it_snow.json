@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Watch snow fall through a window in a biome where snow collects.",
+      "translate": "advancements.clover.seasonal.winter_2026.let_it_snow.description"
+    },
+    "icon": {
+      "id": "minecraft:glass"
+    },
+    "title": {
+      "fallback": "Let it snow!",
+      "translate": "advancements.clover.seasonal.winter_2026.let_it_snow.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/deck_halls",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Place a music disc in a jukebox within 10 blocks of a spruce tree with 3+ other players nearby.",
+      "translate": "advancements.clover.seasonal.winter_2026.rocking_around_tree.description"
+    },
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "fallback": "Rockin' Around the Christmas Tree",
+      "translate": "advancements.clover.seasonal.winter_2026.rocking_around_tree.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

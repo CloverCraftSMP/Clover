@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/frosty_the_snowman",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Name your puppy and feed it a golden dandelion.",
+      "translate": "advancements.clover.seasonal.winter_2026.puppy.description"
+    },
+    "icon": {
+      "id": "minecraft:wolf_spawn_egg"
+    },
+    "title": {
+      "fallback": "A Puppy for Christmas",
+      "translate": "advancements.clover.seasonal.winter_2026.puppy.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

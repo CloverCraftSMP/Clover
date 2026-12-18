@@ -1,9 +1,6 @@
 package com.clovercraftsmp.clover.datagen;
 
-import com.clovercraftsmp.clover.datagen.providers.CloverBlockTagProvider;
-import com.clovercraftsmp.clover.datagen.providers.CloverEntityLootProvider;
-import com.clovercraftsmp.clover.datagen.providers.CloverRecipeProvider;
-import com.clovercraftsmp.clover.datagen.providers.StructureProvider;
+import com.clovercraftsmp.clover.datagen.providers.*;
 import com.clovercraftsmp.clover.structure.ModStructures;
 import com.clovercraftsmp.clover.util.ItemStackUtil;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -25,6 +22,8 @@ public class CloverDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(StructureProvider::new);
         pack.addProvider(CloverBlockTagProvider::new);
         pack.addProvider(CloverEntityLootProvider::new);
+        //? if >= 26.1
+        pack.addProvider(CloverAdvancementProvider::new);
     }
 
     @Override

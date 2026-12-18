@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/or_nice",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "In one play session, in order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.",
+      "translate": "advancements.clover.seasonal.winter_2026.substitute_santa.description"
+    },
+    "icon": {
+      "id": "minecraft:red_bundle"
+    },
+    "title": {
+      "fallback": "Substitute Santa",
+      "translate": "advancements.clover.seasonal.winter_2026.substitute_santa.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

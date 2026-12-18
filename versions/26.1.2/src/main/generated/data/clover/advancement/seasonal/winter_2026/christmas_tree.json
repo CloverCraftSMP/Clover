@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Grow a spruce tree using bone meal, place a block of glowstone on top, and then place 10 lanterns within 8 blocks of the base of the tree.",
+      "translate": "advancements.clover.seasonal.winter_2026.christmas_tree.description"
+    },
+    "icon": {
+      "id": "minecraft:spruce_sapling"
+    },
+    "title": {
+      "fallback": "O Christmas Tree",
+      "translate": "advancements.clover.seasonal.winter_2026.christmas_tree.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

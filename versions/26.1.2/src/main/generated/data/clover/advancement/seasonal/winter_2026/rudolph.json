@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/polar_express",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Hold a redstone torch while riding a levitating horse named 'Rudolph'.",
+      "translate": "advancements.clover.seasonal.winter_2026.rudolph.description"
+    },
+    "icon": {
+      "id": "minecraft:redstone_torch"
+    },
+    "title": {
+      "fallback": "Rudolph the Red-Nosed Reindeer",
+      "translate": "advancements.clover.seasonal.winter_2026.rudolph.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

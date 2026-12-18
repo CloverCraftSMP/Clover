@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 ### Added
+- Stonecutter unpacking recipe for netherwart block
+- Netherwart block + Cyan dye -> Warped wart block
+- Warped wart block + Red dye -> Netherwart block
+- Custom death drop items for Alexa, Addy, Peii, and Me (Colonel)
+- Winter 2026 advancements pack! Now until February!
 ### Fixed
 ### Changed
+- Moved the luckperms data folder out of mods and into config
+- Smooth sandstone can now be instamined similar to normal sandstone
 
 ## [4.1.2] - 2026-11-24
 ### Added

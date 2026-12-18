@@ -6,6 +6,7 @@ package com.clovercraftsmp.clover;
 
 //? if >= 26.1 {
 import java.util.List;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 //? }
 
+import com.clovercraftsmp.clover.advancement.SeasonalAdvancements;
 import com.clovercraftsmp.clover.companion.CcbotClient;
 import com.clovercraftsmp.clover.config.CloverConfig;
 import com.clovercraftsmp.clover.networking.ClientboundRemoveNoSleepPacket;
@@ -60,6 +62,8 @@ public class Clover implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(ClientboundRemoveNoSleepPacket.TYPE, ClientboundRemoveNoSleepPacket.CODEC);
 
         Filter.registerFilters();
+
+        SeasonalAdvancements.init();
 
         // I can't depend on backport for datagen because it breaks Carpet,
         // which I need during dev tests to ensure player drops work.

@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/elf_on_the_shelf",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Fall off of a stair, fall at least 5 blocks, and land within 3 blocks of a campfire.",
+      "translate": "advancements.clover.seasonal.winter_2026.up_on_housetop.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:dark_oak_planks"
+    },
+    "title": {
+      "fallback": "Up on the Housetop",
+      "translate": "advancements.clover.seasonal.winter_2026.up_on_housetop.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

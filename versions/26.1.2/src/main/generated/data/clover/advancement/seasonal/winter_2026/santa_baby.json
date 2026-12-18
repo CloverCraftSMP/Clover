@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/puppy",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Use a golden dandelion on a baby polar bear named 'Santa'.",
+      "translate": "advancements.clover.seasonal.winter_2026.santa_baby.description"
+    },
+    "icon": {
+      "id": "minecraft:polar_bear_spawn_egg"
+    },
+    "title": {
+      "fallback": "Santa Baby",
+      "translate": "advancements.clover.seasonal.winter_2026.santa_baby.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

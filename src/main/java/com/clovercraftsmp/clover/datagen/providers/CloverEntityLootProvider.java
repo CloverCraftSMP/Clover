@@ -16,10 +16,15 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.*;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -577,9 +582,93 @@ public class CloverEntityLootProvider extends SimpleFabricLootTableSubProvider {
                         .set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
                         .build());
 
-        // Peii custom death item - not done yet
-//        addPlayerDrop(builder, UUID.fromString("c99f780e-52f4-4aa3-bf46-a62a6881097b"), Items.REPEATER, 1, DataComponentPatch.builder()
-//                .build());
+        // Alexa custom death item
+        addPlayerDrop(builder, UUID.fromString("ac916cc0-09c6-48e3-8bb6-4d26b85d109f"), Items.POTION, 1, DataComponentPatch.builder()
+                .set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.HEALING))
+                .set(DataComponents.CUSTOM_NAME, Component.literal("Pinot noir").withStyle(
+                        style -> style.withItalic(false).withColor(ChatFormatting.RED).withBold(true)))
+                .set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                .set(DataComponents.RARITY, Rarity.EPIC)
+                .build());
+
+        // Addy custom death item
+        addPlayerDrop(builder, UUID.fromString("3b3b6dcb-3b1d-442c-abaa-d6e124e6d8d9"), Items.DRIED_KELP, 1, DataComponentPatch.builder()
+                .set(DataComponents.CUSTOM_NAME, gradient("Suspicious Leaves", 0x025C00, 0x753F00))
+                .set(DataComponents.LORE, ItemLore.EMPTY.withLineAdded(gradient("\"Put this in your pipe and smoke it, asshole!\"", 0xCF94FF, 0x99FFE0)))
+                .set(DataComponents.RARITY, Rarity.EPIC)
+                .set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)
+                //? if >= 26.1 {
+                .set(DataComponents.FOOD, new FoodProperties(1, 1.0f, true))
+                .set(DataComponents.CONSUMABLE, Consumable.builder()
+                        .consumeSeconds(0.2f)
+                        .animation(ItemUseAnimation.BRUSH)
+                        .sound(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CREAKING_TWITCH))
+                        .hasConsumeParticles(false)
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1200, 10, false, false)))
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOWNESS, 1200, 10, false, false)))
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 1200, 10, false, false)))
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 1200, 10, false, false)))
+                        .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NAUSEA, 1200, 10, false, false)))
+                        .onConsume(new PlaySoundConsumeEffect(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CREAKING_AMBIENT)))
+                        .build())
+                //? }
+                .build());
+
+        // Peii custom death item
+        addPlayerDrop(builder, UUID.fromString("c99f780e-52f4-4aa3-bf46-a62a6881097b"), Items.REPEATER, 1, DataComponentPatch.builder()
+                .set(DataComponents.CUSTOM_NAME, Component.literal("Stick of RAM").withStyle(style ->
+                        style.withItalic(false).withColor(ChatFormatting.GOLD).withBold(true)))
+                .set(DataComponents.LORE, ItemLore.EMPTY
+                        .withLineAdded(Component.literal("Sam Altman is rapidly approaching your location.")
+                                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY)))
+                        .withLineAdded(Component.literal("He is armed and dangerous.")
+                                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY)))
+                )
+                .set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                .set(DataComponents.RARITY, Rarity.EPIC)
+                .build());
+
+        // My (Colonel) custom death item
+        //? if >= 26.1 {
+        addPlayerDrop(builder, UUID.fromString("4cb7908d-eec3-41de-92da-7320a127bfcd"), Items.GLASS, 1, DataComponentPatch.builder()
+                .set(DataComponents.EQUIPPABLE, new Equippable(
+                        EquipmentSlot.HEAD,
+                        SoundEvents.ARMOR_EQUIP_NETHERITE,
+                        Optional.empty(),
+                        Optional.of(Clover.id("minecraft", "block/glass")),
+                        Optional.empty(),
+                        false,
+                        true,
+                        false,
+                        true,
+                        false,
+                        BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SHEARS_SNIP)
+                ))
+                .set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                        .add(Attributes.GRAVITY, new AttributeModifier(
+                                Clover.id("joke_helmet_gravity"), 99.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                EquipmentSlotGroup.HEAD, ItemAttributeModifiers.Display.hidden())
+                        .add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(
+                                Clover.id("joke_helmet_safe_fall_distance"), -0.999, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                EquipmentSlotGroup.HEAD, ItemAttributeModifiers.Display.hidden())
+                        .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(
+                                Clover.id("joke_helmet_fall_damage_multiplier"), 99.0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                EquipmentSlotGroup.HEAD, ItemAttributeModifiers.Display.hidden())
+                        .build())
+                .set(DataComponents.CUSTOM_NAME,
+                        Component.literal("Moon? Helmet")
+                                .withStyle(style -> style.withItalic(false).withBold(true).withColor(ChatFormatting.GRAY))
+                )
+                .set(DataComponents.LORE, ItemLore.EMPTY
+                        .withLineAdded(Component.literal("\"In my defense, they both")
+                                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY)))
+                        .withLineAdded(Component.literal("looked small at a distance.\"")
+                                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY)))
+                )
+                .set(DataComponents.RARITY, Rarity.EPIC)
+                .set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
+                .build());
+        //? }
 
         output.accept(PLAYER, builder);
     }
@@ -641,7 +730,8 @@ public class CloverEntityLootProvider extends SimpleFabricLootTableSubProvider {
 
     private static void addPlayerDrop(LootTable.Builder builder, UUID uuid, Item item, int count, DataComponentPatch patch) {
         CompoundTag uuidTag = new CompoundTag();
-        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
+//        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
+        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(UUID.fromString("4cb7908d-eec3-41de-92da-7320a127bfcd"))));
 
         LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(item);
         if (count != 1) {

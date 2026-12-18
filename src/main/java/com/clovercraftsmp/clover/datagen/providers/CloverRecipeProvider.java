@@ -122,8 +122,12 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
         tall_flowers.add2x2(Input.of(Items.ALLIUM), Items.LILAC, 1);
         tall_flowers.add2x2(Input.of(Items.DANDELION), Items.SUNFLOWER, 1);
 
-        // Stick recipe
-        r.in("crafting").add1x2(Input.of(ItemTags.LOGS), Items.STICK, 16);
+        // Misc
+        Recipes crafting = r.in("crafting");
+        crafting.add1x2(Input.of(ItemTags.LOGS), Items.STICK, 16);
+        crafting.addStonecutter(Input.of(Items.NETHER_WART_BLOCK), Items.NETHER_WART, 9);
+        crafting.addSurrounding(Input.of(Items.NETHER_WART_BLOCK), Input.of(Items.CYAN_DYE), Input.of(Items.NETHER_WART_BLOCK), Items.WARPED_WART_BLOCK, 8, "warped_wart_block_from_nether_wart_block_dye");
+        crafting.addSurrounding(Input.of(Items.WARPED_WART_BLOCK), Input.of(Items.RED_DYE), Input.of(Items.WARPED_WART_BLOCK), Items.NETHER_WART_BLOCK, 8, "nether_wart_block_from_warped_wart_block_dye");
 
         // Wood stonecutting
         List<Family> families = new ArrayList<>();

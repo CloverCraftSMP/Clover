@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/jingle_bell_rock",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Ring a bell 100 times within 32 blocks of 5+ other players.",
+      "translate": "advancements.clover.seasonal.winter_2026.jingle_bells.description"
+    },
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "fallback": "Jingle Bells",
+      "translate": "advancements.clover.seasonal.winter_2026.jingle_bells.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

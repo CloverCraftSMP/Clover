@@ -94,7 +94,7 @@ dependencies {
 
 //    modRuntimeOnly("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    if (sc.current.version <= "1.21.1") {
+    if (sc.current.parsed <= "1.21.1") {
         resolveModsModrinth(
             "clutterbestiary",
             "larion-worldgen",
@@ -108,8 +108,8 @@ dependencies {
         modCompileOnly("com.blamejared.crafttweaker:CraftTweaker-fabric-1.21.1:${property("deps.crafttweaker")}")
     }
 
-    if (sc.current.version >= "26.1.2") {
-        resolveModsModrinth("drops-backport", "unified-api", runtime = false)
+    if (sc.current.parsed >= "26.1") {
+        resolveModsModrinth("drops-backport", "unified-api", "luckperms", runtime = false)
     }
 
     resolveModsModrinth("status", "simple-copper-pipes", runtime = false)

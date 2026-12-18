@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/santa_baby",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Use a golden dandelion on a snifflet.",
+      "translate": "advancements.clover.seasonal.winter_2026.hippopotamus.description"
+    },
+    "icon": {
+      "id": "minecraft:moss_block"
+    },
+    "title": {
+      "fallback": "I Want a Hippopotamus for Christmas (but I'll settle for a sniffer)",
+      "translate": "advancements.clover.seasonal.winter_2026.hippopotamus.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
