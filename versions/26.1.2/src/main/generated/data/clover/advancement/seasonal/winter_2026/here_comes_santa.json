@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/rudolph",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Ride a happy ghast full of passengers above y=150 while someone else is within 64 blocks horizontally and at least 50 blocks below you.",
+      "translate": "advancements.clover.seasonal.winter_2026.here_comes_santa.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:red_harness"
+    },
+    "title": {
+      "fallback": "Here Comes Santa Claus",
+      "translate": "advancements.clover.seasonal.winter_2026.here_comes_santa.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

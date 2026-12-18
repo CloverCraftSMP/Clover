@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Share an ice boat ride with someone to a spot at least 500 blocks from where you started, without leaving the ice.",
+      "translate": "advancements.clover.seasonal.winter_2026.sleigh_ride.description"
+    },
+    "icon": {
+      "id": "minecraft:spruce_boat"
+    },
+    "title": {
+      "fallback": "Sleigh Ride",
+      "translate": "advancements.clover.seasonal.winter_2026.sleigh_ride.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

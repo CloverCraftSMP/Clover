@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/merry_christmas",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Set off a firework rocket with a creeper face design at midnight (+- 1 IRL minute) on any Minecraft day in the Overworld.",
+      "translate": "advancements.clover.seasonal.winter_2026.happy_new_year.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:firework_rocket"
+    },
+    "title": {
+      "fallback": "...And a Happy New Year!",
+      "translate": "advancements.clover.seasonal.winter_2026.happy_new_year.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

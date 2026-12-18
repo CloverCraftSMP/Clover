@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/campfire_song_song",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Stand under glow berries (on a cave vine) within 2 blocks of another player also standing under glow berries, then look longingly at one another.",
+      "translate": "advancements.clover.seasonal.winter_2026.under_mistletoe.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:glow_berries"
+    },
+    "title": {
+      "fallback": "Under the Mistletoe",
+      "translate": "advancements.clover.seasonal.winter_2026.under_mistletoe.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

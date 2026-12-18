@@ -52,7 +52,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;-503438495,-1794226230,-1386364414,-1811847477]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -128,7 +128,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;297415275,-1350416151,-1704055785,-1528056649]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -192,7 +192,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;-759242715,683232587,-1524557418,833102294]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -232,7 +232,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;513867943,-2135080547,-2036246243,-1168784761]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -315,7 +315,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1138116879,-1478671454,-1523790744,-1849647247]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -375,7 +375,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;292263101,275270513,-1700104861,-516713982]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -458,7 +458,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;-1628703589,-1279703950,-1709085947,1899175976]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -527,7 +527,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1184717274,391399364,-1323150380,2108006273]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -576,7 +576,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1330932179,1378569208,-1388153997,-320523906]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -660,7 +660,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;-1825426840,-1590278031,-1465693437,1298904881]}"
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
           }
         }
       ],
@@ -694,6 +694,169 @@
             }
           ],
           "name": "minecraft:chain"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+            "type": "minecraft:player"
+          }
+        },
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "minecraft:potion_contents": {
+                  "potion": "minecraft:healing"
+                }
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:custom_name": "{\"bold\":true,\"color\":\"red\",\"italic\":false,\"text\":\"Pinot noir\"}"
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:enchantment_glint_override": true
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "epic"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:potion"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+            "type": "minecraft:player"
+          }
+        },
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "minecraft:custom_name": "{\"extra\":[{\"color\":\"#025C00\",\"text\":\"S\"},{\"color\":\"#095A00\",\"text\":\"u\"},{\"color\":\"#105800\",\"text\":\"s\"},{\"color\":\"#185700\",\"text\":\"p\"},{\"color\":\"#1F5500\",\"text\":\"i\"},{\"color\":\"#265300\",\"text\":\"c\"},{\"color\":\"#2D5100\",\"text\":\"i\"},{\"color\":\"#344F00\",\"text\":\"o\"},{\"color\":\"#3C4E00\",\"text\":\"u\"},{\"color\":\"#434C00\",\"text\":\"s \"},{\"color\":\"#4A4A00\",\"text\":\"L\"},{\"color\":\"#514800\",\"text\":\"e\"},{\"color\":\"#584600\",\"text\":\"a\"},{\"color\":\"#5F4400\",\"text\":\"v\"},{\"color\":\"#674300\",\"text\":\"e\"},{\"color\":\"#753F00\",\"text\":\"s\"}],\"text\":\"\"}"
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  "{\"extra\":[{\"color\":\"#CF94FF\",\"text\":\"\\\"\"},{\"color\":\"#CE97FE\",\"text\":\"P\"},{\"color\":\"#CC9AFD\",\"text\":\"u\"},{\"color\":\"#CB9CFD\",\"text\":\"t \"},{\"color\":\"#C99FFC\",\"text\":\"t\"},{\"color\":\"#C8A2FB\",\"text\":\"h\"},{\"color\":\"#C6A5FA\",\"text\":\"i\"},{\"color\":\"#C5A8F9\",\"text\":\"s \"},{\"color\":\"#C4ABF8\",\"text\":\"i\"},{\"color\":\"#C2ADF8\",\"text\":\"n \"},{\"color\":\"#C1B0F7\",\"text\":\"y\"},{\"color\":\"#BFB3F6\",\"text\":\"o\"},{\"color\":\"#BEB6F5\",\"text\":\"u\"},{\"color\":\"#BDB9F4\",\"text\":\"r \"},{\"color\":\"#BBBBF4\",\"text\":\"p\"},{\"color\":\"#BABEF3\",\"text\":\"i\"},{\"color\":\"#B8C1F2\",\"text\":\"p\"},{\"color\":\"#B7C4F1\",\"text\":\"e \"},{\"color\":\"#B5C7F0\",\"text\":\"a\"},{\"color\":\"#B4CAF0\",\"text\":\"n\"},{\"color\":\"#B3CCEF\",\"text\":\"d \"},{\"color\":\"#B1CFEE\",\"text\":\"s\"},{\"color\":\"#B0D2ED\",\"text\":\"m\"},{\"color\":\"#AED5EC\",\"text\":\"o\"},{\"color\":\"#ADD8EB\",\"text\":\"k\"},{\"color\":\"#ABDAEB\",\"text\":\"e \"},{\"color\":\"#AADDEA\",\"text\":\"i\"},{\"color\":\"#A9E0E9\",\"text\":\"t\"},{\"color\":\"#A7E3E8\",\"text\":\", \"},{\"color\":\"#A6E6E7\",\"text\":\"a\"},{\"color\":\"#A4E8E7\",\"text\":\"s\"},{\"color\":\"#A3EBE6\",\"text\":\"s\"},{\"color\":\"#A2EEE5\",\"text\":\"h\"},{\"color\":\"#A0F1E4\",\"text\":\"o\"},{\"color\":\"#9FF4E3\",\"text\":\"l\"},{\"color\":\"#9DF7E2\",\"text\":\"e\"},{\"color\":\"#9CF9E2\",\"text\":\"!\"},{\"color\":\"#99FFE0\",\"text\":\"\\\"\"}],\"text\":\"\"}"
+                ]
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "epic"
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:enchantment_glint_override": false
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:dried_kelp"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+            "type": "minecraft:player"
+          }
+        },
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "minecraft:custom_name": "{\"bold\":true,\"color\":\"gold\",\"italic\":false,\"text\":\"Stick of RAM\"}"
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:lore": [
+                  "{\"color\":\"gray\",\"italic\":false,\"text\":\"Sam Altman is rapidly approaching your location.\"}",
+                  "{\"color\":\"gray\",\"italic\":false,\"text\":\"He is armed and dangerous.\"}"
+                ]
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:enchantment_glint_override": true
+              },
+              "function": "minecraft:set_components"
+            },
+            {
+              "components": {
+                "minecraft:rarity": "epic"
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:repeater"
         }
       ],
       "rolls": 1.0

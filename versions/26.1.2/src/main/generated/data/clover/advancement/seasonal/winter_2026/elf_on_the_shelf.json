@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/rocking_around_tree",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Let a copper golem oxidize until it becomes a statue, then place it on top of a shelf, and finally fill the shelf with 3 items.",
+      "translate": "advancements.clover.seasonal.winter_2026.elf_on_the_shelf.description"
+    },
+    "icon": {
+      "id": "minecraft:oxidized_copper_golem_statue"
+    },
+    "title": {
+      "fallback": "Elf on the Shelf",
+      "translate": "advancements.clover.seasonal.winter_2026.elf_on_the_shelf.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "clover:seasonal/winter_2026/let_it_go",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Stay awake for an entire night without hearing a hostile mob.",
+      "translate": "advancements.clover.seasonal.winter_2026.silent_night.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:light_gray_wool"
+    },
+    "title": {
+      "fallback": "Silent Night",
+      "translate": "advancements.clover.seasonal.winter_2026.silent_night.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

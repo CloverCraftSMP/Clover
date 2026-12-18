@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/its_cold_outside",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Take freezing damage and then stand within 5 blocks of a lit campfire.",
+      "translate": "advancements.clover.seasonal.winter_2026.let_it_go.description"
+    },
+    "icon": {
+      "id": "minecraft:powder_snow_bucket"
+    },
+    "title": {
+      "fallback": "Let It Go",
+      "translate": "advancements.clover.seasonal.winter_2026.let_it_go.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

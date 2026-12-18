@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/let_it_snow",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Stay outside while it's snowing for 5 minutes straight in a biome where snow collects.",
+      "translate": "advancements.clover.seasonal.winter_2026.winter_wonderland.description"
+    },
+    "icon": {
+      "id": "minecraft:blue_ice"
+    },
+    "title": {
+      "fallback": "Winter Wonderland",
+      "translate": "advancements.clover.seasonal.winter_2026.winter_wonderland.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

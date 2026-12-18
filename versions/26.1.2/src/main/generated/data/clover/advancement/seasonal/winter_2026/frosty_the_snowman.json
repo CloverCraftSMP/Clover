@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Shear the pumpkin off a snow golem named Frosty.",
+      "translate": "advancements.clover.seasonal.winter_2026.frosty_the_snowman.description"
+    },
+    "icon": {
+      "id": "minecraft:carved_pumpkin"
+    },
+    "title": {
+      "fallback": "Frosty the Snowman",
+      "translate": "advancements.clover.seasonal.winter_2026.frosty_the_snowman.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

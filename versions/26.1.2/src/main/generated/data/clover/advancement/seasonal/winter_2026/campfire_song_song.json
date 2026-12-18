@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/jingle_bells",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Stand within 5 blocks of a lit campfire and within 16 blocks of 2+ other players for 1 minute.",
+      "translate": "advancements.clover.seasonal.winter_2026.campfire_song_song.description"
+    },
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "fallback": "The campfire song song",
+      "translate": "advancements.clover.seasonal.winter_2026.campfire_song_song.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

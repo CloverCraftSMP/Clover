@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Punch a bell-sound (gold block) note block 25 times.",
+      "translate": "advancements.clover.seasonal.winter_2026.jingle_bell_rock.description"
+    },
+    "icon": {
+      "id": "minecraft:note_block"
+    },
+    "title": {
+      "fallback": "Jingle Bell Rock",
+      "translate": "advancements.clover.seasonal.winter_2026.jingle_bell_rock.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

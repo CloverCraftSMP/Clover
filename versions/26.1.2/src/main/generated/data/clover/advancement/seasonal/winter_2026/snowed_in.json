@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/winter_wonderland",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Sleep in a bed while it's snowing outside in a biome where snow collects.",
+      "translate": "advancements.clover.seasonal.winter_2026.snowed_in.description"
+    },
+    "icon": {
+      "id": "minecraft:snow_block"
+    },
+    "title": {
+      "fallback": "Snowed In",
+      "translate": "advancements.clover.seasonal.winter_2026.snowed_in.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

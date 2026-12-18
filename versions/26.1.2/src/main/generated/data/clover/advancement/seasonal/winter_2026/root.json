@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:block/snow",
+    "description": {
+      "fallback": "The 2026 winter holidays on CloverCraft.",
+      "translate": "advancements.clover.seasonal.winter_2026.root.description"
+    },
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "fallback": "Winter Season 2026",
+      "translate": "advancements.clover.seasonal.winter_2026.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

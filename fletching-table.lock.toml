@@ -42,6 +42,13 @@ result = [
   "maven.modrinth:rctNbbuL:ojlLh0uS"
 ]
 
+[[luckperms]]
+key = { platform = "modrinth", versions = [ "26.1.2" ], loaders = [ "FABRIC" ] }
+result = [
+  # https://modrinth.com/project/Vebnzrzj/version/DzQPkkXY
+  "maven.modrinth:Vebnzrzj:DzQPkkXY"
+]
+
 [[modpack-checker]]
 key = { platform = "modrinth", versions = [ "1.21.1" ], loaders = [ "FABRIC" ] }
 result = [

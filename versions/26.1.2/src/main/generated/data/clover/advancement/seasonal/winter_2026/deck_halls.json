@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/christmas_tree",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Place 12 red candles and 12 green candles, light all of them with flint and steel, and place 4 sweet berry bushes.",
+      "translate": "advancements.clover.seasonal.winter_2026.deck_halls.description"
+    },
+    "icon": {
+      "id": "minecraft:sweet_berries"
+    },
+    "title": {
+      "fallback": "Deck the Halls",
+      "translate": "advancements.clover.seasonal.winter_2026.deck_halls.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/snowed_in",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Stay inside a building in a biome where snow collects for 10 minutes straight.",
+      "translate": "advancements.clover.seasonal.winter_2026.its_cold_outside.description"
+    },
+    "icon": {
+      "id": "minecraft:packed_ice"
+    },
+    "title": {
+      "fallback": "Baby It's Cold Outside",
+      "translate": "advancements.clover.seasonal.winter_2026.its_cold_outside.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

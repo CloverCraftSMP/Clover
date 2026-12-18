@@ -1,0 +1,27 @@
+{
+  "parent": "clover:seasonal/winter_2026/naughty",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Cure a zombie villager.",
+      "translate": "advancements.clover.seasonal.winter_2026.or_nice.description"
+    },
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "fallback": "...or nice.",
+      "translate": "advancements.clover.seasonal.winter_2026.or_nice.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
