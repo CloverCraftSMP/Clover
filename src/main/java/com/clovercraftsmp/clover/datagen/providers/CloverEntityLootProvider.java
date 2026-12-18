@@ -730,8 +730,7 @@ public class CloverEntityLootProvider extends SimpleFabricLootTableSubProvider {
 
     private static void addPlayerDrop(LootTable.Builder builder, UUID uuid, Item item, int count, DataComponentPatch patch) {
         CompoundTag uuidTag = new CompoundTag();
-//        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
-        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(UUID.fromString("4cb7908d-eec3-41de-92da-7320a127bfcd"))));
+        uuidTag.put("UUID", new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
 
         LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(item);
         if (count != 1) {

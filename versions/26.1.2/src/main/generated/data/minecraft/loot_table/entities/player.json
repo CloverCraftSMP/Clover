@@ -52,7 +52,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-503438495,-1794226230,-1386364414,-1811847477]}"
           }
         }
       ],
@@ -201,7 +201,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;297415275,-1350416151,-1704055785,-1528056649]}"
           }
         }
       ],
@@ -283,7 +283,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-759242715,683232587,-1524557418,833102294]}"
           }
         }
       ],
@@ -328,7 +328,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;405034966,-336375873,-1833996009,-1205180481]}"
           }
         }
       ],
@@ -420,7 +420,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;513867943,-2135080547,-2036246243,-1168784761]}"
           }
         }
       ],
@@ -509,7 +509,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;1138116879,-1478671454,-1523790744,-1849647247]}"
           }
         }
       ],
@@ -619,7 +619,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;292263101,275270513,-1700104861,-516713982]}"
           }
         }
       ],
@@ -1225,7 +1225,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-1628703589,-1279703950,-1709085947,1899175976]}"
           }
         }
       ],
@@ -1384,7 +1384,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;1184717274,391399364,-1323150380,2108006273]}"
           }
         }
       ],
@@ -1442,7 +1442,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;1330932179,1378569208,-1388153997,-320523906]}"
           }
         }
       ],
@@ -1570,7 +1570,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-1825426840,-1590278031,-1465693437,1298904881]}"
           }
         }
       ],
@@ -1664,7 +1664,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-1399755584,163989731,-1950986970,-1201860449]}"
           }
         }
       ],
@@ -1723,7 +1723,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;993750475,991773740,-1414867231,619108569]}"
           }
         }
       ],
@@ -2088,7 +2088,7 @@
           "condition": "minecraft:entity_properties",
           "entity": "this",
           "predicate": {
-            "nbt": "{UUID:[I;1287098509,-289193506,-1831177440,-1591230515]}"
+            "nbt": "{UUID:[I;-912295922,1391741603,-1085888982,1753287035]}"
           }
         }
       ],
