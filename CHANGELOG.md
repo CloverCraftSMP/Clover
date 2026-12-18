@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 ### Added
+### Fixed
+### Changed
+
+## [4.1.3] - 2026-12-18
+### Added
 - Stonecutter unpacking recipe for netherwart block
 - Netherwart block + Cyan dye -> Warped wart block
 - Warped wart block + Red dye -> Netherwart block
