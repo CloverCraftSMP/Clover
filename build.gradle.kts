@@ -109,7 +109,7 @@ dependencies {
     }
 
     if (sc.current.parsed >= "26.1") {
-        resolveModsModrinth("luckperms", runtime = false)
+        resolveModsModrinth("drops-backport", "unified-api", "luckperms", runtime = false)
     }
 
     resolveModsModrinth("status", "simple-copper-pipes", runtime = false)

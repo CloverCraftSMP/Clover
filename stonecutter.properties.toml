@@ -38,3 +38,4 @@ mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
 
 deps.fabric_api = "0.155.3+26.1.2"
 deps.yacl = "3.9.7+26.1-fabric"
+deps.drops_backport = "26.1-r2.6-fabric"
