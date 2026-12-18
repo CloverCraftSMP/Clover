@@ -109,7 +109,8 @@ dependencies {
     }
 
     if (sc.current.parsed >= "26.1") {
-        resolveModsModrinth("drops-backport", "unified-api", "luckperms", runtime = false)
+        resolveModsModrinth("luckperms", runtime = false)
+        resolveModsModrinth("drops-backport", "unified-api")
     }
 
     resolveModsModrinth("status", "simple-copper-pipes", runtime = false)
@@ -151,6 +152,7 @@ loom {
 fabricApi {
     configureDataGeneration {
         client = false
+        modId = "clover"
     }
 }
 

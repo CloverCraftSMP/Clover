@@ -1,5 +1,7 @@
 package com.clovercraftsmp.clover.mixin.feature.strawbed;
 
+//? if >= 26.1 {
+
 import com.moulberry.mixinconstraints.annotations.IfModLoaded;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -19,3 +21,5 @@ public class StrawBedMixin {
         Block.popResource(level, pos, new ItemStack((Block) (Object) this));
     }
 }
+
+//? }

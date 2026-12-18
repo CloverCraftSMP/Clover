@@ -4,6 +4,7 @@ import com.clovercraftsmp.clover.Clover;
 import com.clovercraftsmp.clover.util.filter.Filter;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -69,7 +70,7 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
     public static final Identifier FILTER_TUTORIAL_ITEM = Clover.id("item_filter_tutorial_item");
 
     @SuppressWarnings({"AccessStaticViaInstance", "RedundantSuppression"})
-    private static void generate(HolderLookup.Provider registries, RecipeOutput output, @Nullable RecipeOutput dropsBackportOutput, RecipeProvider provider) {
+    private static void generate(HolderLookup.Provider registries, RecipeOutput output, RecipeOutput dropsBackportOutput, RecipeProvider provider) {
         Recipes r = new Recipes(output, provider);
 
         // Filters
@@ -181,9 +182,11 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
         rules.add(new StonecuttingRule(List.of("stripped_{MAT}_{LOG}"), "stripped_{MAT}_{WOOD}", 1));
 
         //? if >= 26.1 {
-        Family poplar = Family.wood("poplar");
-        Recipes poplarOut = new Recipes(dropsBackportOutput, provider).in("wood").in("poplar");
-        for (StonecuttingRule rule : rules) rule.addRecipes(poplarOut, poplar);
+        if (FabricLoader.getInstance().isModLoaded("drops_backport")) {
+            Family poplar = Family.wood("poplar");
+            Recipes poplarOut = new Recipes(dropsBackportOutput, provider).in("wood").in("poplar");
+            for (StonecuttingRule rule : rules) rule.addRecipes(poplarOut, poplar);
+        }
         //? }
 
         // Bamboo mosaic outputs
@@ -479,7 +482,17 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
 
         // straw beds
         //? if >= 26.1 {
-        misc.cut("straw_bed", 1, "hay_block");
+        if (FabricLoader.getInstance().isModLoaded("drops_backport")) {
+            new Recipes(dropsBackportOutput, provider).in("misc").cut("straw_bed", 1, "hay_block");
+
+            Input hay = Input.of(Items.HAY_BLOCK);
+            ShapedRecipeBuilder strawBed = shaped(provider, find("straw_bed"), 1)
+                    .pattern("XXX")
+                    .define('X', hay.ingredient(provider));
+
+            hay.unlock(strawBed, provider);
+            strawBed.save(dropsBackportOutput, key(Clover.id("misc/straw_bed_from_hay_block")));
+        }
         //? }
     }
 
@@ -756,7 +769,7 @@ public class CloverRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput output) {
-        generate(registriesFuture.join(), output, null, this);
+        generate(registriesFuture.join(), output, output, this);
     }
 
     private static Identifier key(Identifier id) {

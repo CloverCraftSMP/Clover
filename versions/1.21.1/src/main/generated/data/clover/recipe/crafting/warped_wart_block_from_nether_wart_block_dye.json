@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "A": {
-      "item": "minecraft:warped_wart_block"
+      "item": "minecraft:nether_wart_block"
     },
     "B": {
-      "item": "minecraft:red_dye"
+      "item": "minecraft:cyan_dye"
     }
   },
   "pattern": [
@@ -16,6 +16,6 @@
   ],
   "result": {
     "count": 8,
-    "id": "minecraft:nether_wart_block"
+    "id": "minecraft:warped_wart_block"
   }
 }
