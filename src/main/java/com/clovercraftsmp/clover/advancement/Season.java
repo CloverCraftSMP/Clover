@@ -24,6 +24,8 @@ public enum Season {
         this.end = end;
     }
 
+    public String key() { return key; }
+
     private boolean wrapsYear() {
         return end.isBefore(start);
     }

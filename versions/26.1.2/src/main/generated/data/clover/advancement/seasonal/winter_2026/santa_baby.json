@@ -7,11 +7,11 @@
   },
   "display": {
     "description": {
-      "fallback": "Use a golden dandelion on a baby polar bear named 'Santa'.",
+      "fallback": "Use a golden dandelion on a baby snow fox named 'Santa'.",
       "translate": "advancements.clover.seasonal.winter_2026.santa_baby.description"
     },
     "icon": {
-      "id": "minecraft:polar_bear_spawn_egg"
+      "id": "minecraft:fox_spawn_egg"
     },
     "title": {
       "fallback": "Santa Baby",

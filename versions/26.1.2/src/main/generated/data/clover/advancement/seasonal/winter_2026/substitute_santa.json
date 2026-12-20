@@ -7,7 +7,7 @@
   },
   "display": {
     "description": {
-      "fallback": "In one play session, in order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.",
+      "fallback": "In order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.",
       "translate": "advancements.clover.seasonal.winter_2026.substitute_santa.description"
     },
     "icon": {

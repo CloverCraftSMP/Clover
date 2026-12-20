@@ -3,7 +3,11 @@
 ## [Unreleased]
 ### Added
 ### Fixed
+- Most winter advancement progress now persists between sessions (relogs and deaths)
 ### Changed
+- Substitute Santa no longer has to be completed in one play session
+  - "Sorry, Snow!" -Colonel
+- Replaced polar bear with snow fox in "Santa Baby" advancement to account for global warming
 
 ## [4.1.3] - 2026-12-18
 ### Added

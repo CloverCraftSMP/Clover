@@ -64,7 +64,7 @@ public class CloverAdvancementProvider extends FabricAdvancementProvider {
         new Chain(consumer, Season.WINTER, year, winter)
                 .then(WinterGoal.FROSTY_THE_SNOWMAN.id, Items.CARVED_PUMPKIN, "Frosty the Snowman", "Shear the pumpkin off a snow golem named Frosty.")
                 .then(WinterGoal.PUPPY.id, Items.WOLF_SPAWN_EGG, "A Puppy for Christmas", "Name your puppy and feed it a golden dandelion.")
-                .then(WinterGoal.SANTA_BABY.id, Items.POLAR_BEAR_SPAWN_EGG, "Santa Baby", "Use a golden dandelion on a baby polar bear named 'Santa'.")
+                .then(WinterGoal.SANTA_BABY.id, Items.FOX_SPAWN_EGG, "Santa Baby", "Use a golden dandelion on a baby snow fox named 'Santa'.")
                 .then(WinterGoal.HIPPOPOTAMUS.id, Items.MOSS_BLOCK, "I Want a Hippopotamus for Christmas (but I'll settle for a sniffer)", "Use a golden dandelion on a snifflet.")
                 .then(WinterGoal.TWELVE_DAYS.id, Items.FEATHER, "The Twelve Days of Christmas", "Shoulder a parrot, have at least 3 chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.", AdvancementType.CHALLENGE);
 
@@ -77,7 +77,7 @@ public class CloverAdvancementProvider extends FabricAdvancementProvider {
         new Chain(consumer, Season.WINTER, year, winter)
                 .then(WinterGoal.NAUGHTY.id, Items.IRON_BLOCK, "Naughty...", "Get attacked by an iron golem.")
                 .then(WinterGoal.OR_NICE.id, Items.EMERALD, "...or nice.", "Cure a zombie villager.")
-                .then(WinterGoal.SUBSTITUTE_SANTA.id, Items.RED_BUNDLE, "Substitute Santa", "In one play session, in order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.")
+                .then(WinterGoal.SUBSTITUTE_SANTA.id, Items.RED_BUNDLE, "Substitute Santa", "In order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.")
                 .then(WinterGoal.MERRY_CHRISTMAS.id, Items.NETHERITE_INGOT, "We Wish You a Merry Christmas...", "Give a netherite ingot to another player.")
                 .then(WinterGoal.HAPPY_NEW_YEAR.id, Items.FIREWORK_ROCKET, "...And a Happy New Year!", "Set off a firework rocket with a creeper face design at midnight (+- 1 IRL minute) on any Minecraft day in the Overworld.", AdvancementType.CHALLENGE);
     }

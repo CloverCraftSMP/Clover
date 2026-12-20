@@ -2,11 +2,14 @@ package com.clovercraftsmp.clover.mixin.advancement;
 
 //? if >= 26.1 {
 
+import com.clovercraftsmp.clover.advancement.WinterAttachments;
 import com.clovercraftsmp.clover.advancement.WinterGoal;
+import com.clovercraftsmp.clover.advancement.record.ChristmasTreeProgress;
+import com.clovercraftsmp.clover.advancement.record.DeckHallsProgress;
+import com.clovercraftsmp.clover.advancement.record.SubstituteSantaProgress;
 import com.clovercraftsmp.clover.duck.AdvancementDuck;
 import com.mojang.authlib.GameProfile;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -19,9 +22,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.happyghast.HappyGhast;
-import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
@@ -48,6 +51,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
 
@@ -74,8 +78,6 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Unique private static final double SLEIGH_RIDE_REQUIREMENT = 500.0;
     @Unique private static final double POLAR_EXPRESS_DISTANCE = 500.0;
     @Unique private static final double HOUSETOP_FALL_REQUIREMENT = 5.0;
-
-    // Player counts
     @Unique private static final int JINGLE_BELL_PLAYER_REQUIREMENT = 5;
     @Unique private static final int ROCKIN_AROUND_TREE_PLAYER_REQUIREMENT = 3;
     @Unique private static final int CAMPFIRE_SONG_SONG_PLAYER_REQUIREMENT = 2;
@@ -85,7 +87,6 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Unique private final ServerPlayer self = (ServerPlayer) (Object) this;
     @Unique private final Object2ObjectOpenHashMap<UUID, Vec3> nearbyPlayers = new Object2ObjectOpenHashMap<>();
     @Unique private BlockState lastBlockStateBelow = Blocks.VOID_AIR.defaultBlockState();
-    @Unique private int bellCounter = 0;
     @Unique private boolean hasSky = false;
     @Unique private double blueIceDistance = 0;
     @Unique private Vec3 lastBlueIcePos = null;
@@ -94,22 +95,7 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Unique private ResourceKey<Level> sleighStartDimension = null;
     @Unique private int coldOutsideCounter = 0;
     @Unique private int winterWonderlandCounter = 0;
-    @Unique private boolean tookFreezingDamage = false;
-    @Unique private BlockPos christmasTreeBase = null;
-    @Unique private boolean placedStarOnTree = false;
-    @Unique private int christmasTreeLanternsPlaced = 0;
-    @Unique private int redCandlesPlaced = 0;
-    @Unique private int redCandlesLit = 0;
-    @Unique private int greenCandlesPlaced = 0;
-    @Unique private int greenCandlesLit = 0;
-    @Unique private int sweetBerryBushesPlaced = 0;
-    @Unique private boolean polarExpressArrived = false;
 
-    @Unique private final ObjectOpenHashSet<UUID> diamondRecipients = new ObjectOpenHashSet<>();
-    @Unique private int cookiesEaten = 0;
-    @Unique private int milkDrunk = 0;
-    @Unique private int noteBlockPunches = 0;
-    @Unique private BlockPos elfShelfPos = null;
     @Unique private boolean heardMobSound = false;
 
     @Unique private int campfireSongCounter = 0;
@@ -138,7 +124,10 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
 
     @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private void onHurt(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir) {
-        if (source == level.damageSources().freeze() && damage > 0 && WinterGoal.LET_IT_GO.canProgress(self)) tookFreezingDamage = true;
+        if (source == level.damageSources().freeze() && damage > 0 && WinterGoal.LET_IT_GO.canProgress(self)) {
+            WinterAttachments.TOOK_FREEZING_DAMAGE.set(self, true);
+        }
+
         if (source.getEntity() instanceof IronGolem) WinterGoal.NAUGHTY.queueUnlock(self);
     }
 
@@ -147,7 +136,7 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
         if (self.isSleeping() && WinterGoal.SNOWED_IN.canProgress(self) && isSnowingOutside()) WinterGoal.SNOWED_IN.queueUnlock(self);
 
         if (self.tickCount % 5 == 0
-                && tookFreezingDamage
+                && WinterAttachments.TOOK_FREEZING_DAMAGE.get(self)
                 && WinterGoal.LET_IT_GO.canProgress(self)
                 && isBlockNearby(Blocks.CAMPFIRE, 5, CampfireBlock::isLitCampfire)) {
             WinterGoal.LET_IT_GO.queueUnlock(self);
@@ -332,18 +321,18 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Override
     public void clover$onBellRung() {
         countJingleBell();
-        if (polarExpressArrived) WinterGoal.POLAR_EXPRESS.queueUnlock(self);
+        if (WinterAttachments.POLAR_EXPRESS_ARRIVED.get(self))
+            WinterGoal.POLAR_EXPRESS.queueUnlock(self);
     }
 
     @Unique
     private void countJingleBell() {
-        if (!WinterGoal.JINGLE_BELLS.canProgress(self)) {
-            bellCounter = 0;
-            return;
-        }
+        if (!WinterGoal.JINGLE_BELLS.canProgress(self)) return;
 
-        if (bellCounter > 100 || getNearbyPlayerCount(32.0f) < JINGLE_BELL_PLAYER_REQUIREMENT) return;
-        if (++bellCounter == 100) WinterGoal.JINGLE_BELLS.queueUnlock(self);
+        int currentCount = WinterAttachments.JINGLE_BELL_COUNTER.get(self);
+        if (currentCount > 100 || getNearbyPlayerCount(32.0f) < JINGLE_BELL_PLAYER_REQUIREMENT) return;
+        if (WinterAttachments.JINGLE_BELL_COUNTER.update(self, old -> old + 1) == 100)
+            WinterGoal.JINGLE_BELLS.queueUnlock(self);
     }
 
     @Override
@@ -351,51 +340,69 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
         if (before.is(Blocks.SPRUCE_SAPLING)
                 && after.is(Blocks.SPRUCE_LOG)
                 && WinterGoal.CHRISTMAS_TREE.canProgress(self)) {
-            christmasTreeBase = pos;
+            WinterAttachments.CHRISTMAS_TREE.set(self, ChristmasTreeProgress.at(pos));
         }
     }
 
     @Override
     public void clover$onBlockPlaced(BlockPos pos, BlockState state) {
         if (WinterGoal.CHRISTMAS_TREE.canProgress(self)) {
-            if (christmasTreeBase != null
-                    && !placedStarOnTree
+            ChristmasTreeProgress tree = WinterAttachments.CHRISTMAS_TREE.get(self);
+            BlockPos base = tree.base().orElse(null);
+
+            if (base != null
+                    && !tree.placedStar()
                     && state.is(Blocks.GLOWSTONE)
-                    && pos.getX() == christmasTreeBase.getX()
-                    && pos.getZ() == christmasTreeBase.getZ()
-                    && pos.getY() > christmasTreeBase.getY()
+                    && pos.getX() == base.getX()
+                    && pos.getZ() == base.getZ()
+                    && pos.getY() > base.getY()
                     && level().getBlockState(pos.below()).is(Blocks.SPRUCE_LEAVES)
             ) {
-                placedStarOnTree = true;
+                WinterAttachments.CHRISTMAS_TREE.set(self, tree.withStar());
             }
 
             int range = MAX_CHRISTMAS_TREE_DECORATION_DISTANCE * MAX_CHRISTMAS_TREE_DECORATION_DISTANCE;
 
-            if (christmasTreeBase != null && placedStarOnTree && pos.distSqr(christmasTreeBase) <= range && state.getBlock() instanceof LanternBlock) {
-                if (christmasTreeLanternsPlaced <= 10) christmasTreeLanternsPlaced++;
-                if (christmasTreeLanternsPlaced == 10) WinterGoal.CHRISTMAS_TREE.queueUnlock(self);
+            if (base != null
+                    && tree.placedStar()
+                    && pos.distSqr(base) <= range
+                    && state.getBlock() instanceof LanternBlock
+                    && tree.lanternsPlaced() <= 10
+            ) {
+                int lanterns = WinterAttachments.CHRISTMAS_TREE.update(self, ChristmasTreeProgress::withLantern).lanternsPlaced();
+                if (lanterns == 10) WinterGoal.CHRISTMAS_TREE.queueUnlock(self);
             }
         }
 
+        DeckHallsProgress progress = WinterAttachments.DECK_HALLS.get(self);
+
         if (WinterGoal.DECK_HALLS.canProgress(self)) {
-            if (state.is(Blocks.RED_CANDLE) && redCandlesPlaced < RED_CANDLES_NEEDED) redCandlesPlaced++;
-            if (state.is(Blocks.GREEN_CANDLE) && greenCandlesPlaced < GREEN_CANDLES_NEEDED) greenCandlesPlaced++;
-            if (state.is(Blocks.SWEET_BERRY_BUSH) && sweetBerryBushesPlaced < SWEET_BERRY_BUSHES_NEEDED) sweetBerryBushesPlaced++;
+            if (state.is(Blocks.RED_CANDLE) && progress.redCandlesPlaced() < RED_CANDLES_NEEDED)
+                WinterAttachments.DECK_HALLS.update(self, DeckHallsProgress::withRedPlaced);
+
+            if (state.is(Blocks.GREEN_CANDLE) && progress.greenCandlesPlaced() < GREEN_CANDLES_NEEDED)
+                WinterAttachments.DECK_HALLS.update(self, DeckHallsProgress::withGreenPlaced);
+
+            if (state.is(Blocks.SWEET_BERRY_BUSH) && progress.sweetBerryBushesPlaced() < SWEET_BERRY_BUSHES_NEEDED)
+                WinterAttachments.DECK_HALLS.update(self, DeckHallsProgress::withBushPlaced);
+
             checkDeckHalls();
         }
 
         if (isOxidizedStatue(state)
                 && level().getBlockState(pos.below()).getBlock() instanceof ShelfBlock
                 && WinterGoal.ELF_ON_THE_SHELF.canProgress(self)) {
-            elfShelfPos = pos.below();
+            WinterAttachments.ELF_SHELF_POS.set(self, Optional.of(pos.below()));
         }
     }
 
     @Unique
     private void checkDeckHalls() {
-        if (redCandlesPlaced >= RED_CANDLES_NEEDED && redCandlesLit >= RED_CANDLES_NEEDED
-                && greenCandlesPlaced >= GREEN_CANDLES_NEEDED && greenCandlesLit >= GREEN_CANDLES_NEEDED
-                && sweetBerryBushesPlaced >= SWEET_BERRY_BUSHES_NEEDED)
+        DeckHallsProgress progress = WinterAttachments.DECK_HALLS.get(self);
+
+        if (progress.redCandlesPlaced() >= RED_CANDLES_NEEDED && progress.redCandlesLit() >= RED_CANDLES_NEEDED
+                && progress.greenCandlesPlaced() >= GREEN_CANDLES_NEEDED && progress.greenCandlesLit() >= GREEN_CANDLES_NEEDED
+                && progress.sweetBerryBushesPlaced() >= SWEET_BERRY_BUSHES_NEEDED)
             WinterGoal.DECK_HALLS.queueUnlock(self);
     }
 
@@ -501,7 +508,7 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
         if (lastVehicle instanceof AbstractMinecart && minecartStartPos != null) {
             double dx = getX() - minecartStartPos.x, dz = getZ() - minecartStartPos.z;
             if (dx * dx + dz * dz >= POLAR_EXPRESS_DISTANCE * POLAR_EXPRESS_DISTANCE && canSnowHere()) {
-                polarExpressArrived = true;
+                WinterAttachments.POLAR_EXPRESS_ARRIVED.set(self, true);
             }
             minecartStartPos = null;
         }
@@ -543,10 +550,11 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
         if (!(state.getBlock() instanceof CandleBlock)) return;
         if (!WinterGoal.DECK_HALLS.canProgress(self)) return;
         int candles = state.getValue(CandleBlock.CANDLES);
-        if (state.is(Blocks.RED_CANDLE)) {
-            if (redCandlesLit < RED_CANDLES_NEEDED) redCandlesLit += candles;
-        } else if (state.is(Blocks.GREEN_CANDLE)) {
-            if (greenCandlesLit < GREEN_CANDLES_NEEDED) greenCandlesLit += candles;
+        DeckHallsProgress progress = WinterAttachments.DECK_HALLS.get(self);
+        if (state.is(Blocks.RED_CANDLE) && progress.redCandlesLit() < RED_CANDLES_NEEDED) {
+            WinterAttachments.DECK_HALLS.update(self, old -> old.withRedLit(candles));
+        } else if (state.is(Blocks.GREEN_CANDLE) && progress.greenCandlesLit() < GREEN_CANDLES_NEEDED) {
+            WinterAttachments.DECK_HALLS.update(self, old -> old.withGreenLit(candles));
         }
         checkDeckHalls();
     }
@@ -554,15 +562,25 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Override
     public void clover$onItemGiven(ServerPlayer receiver, Item item, int count) {
         if (item == Items.NETHERITE_INGOT) WinterGoal.MERRY_CHRISTMAS.queueUnlock(self);
-        if (item == Items.DIAMOND && WinterGoal.SUBSTITUTE_SANTA.canProgress(self)) diamondRecipients.add(receiver.getUUID());
+        if (item == Items.DIAMOND
+                && WinterGoal.SUBSTITUTE_SANTA.canProgress(self)
+                && !WinterAttachments.SUBSTITUTE_SANTA.get(self).diamondRecipients().contains(receiver.getUUID())
+        ) {
+            WinterAttachments.SUBSTITUTE_SANTA.update(self, old -> old.withPlayer(receiver.getUUID()));
+        }
     }
 
     @Override
     public void clover$onItemConsumed(ItemStack stack) {
-        if (!WinterGoal.SUBSTITUTE_SANTA.canProgress(self) || diamondRecipients.size() < SUBSTITUTE_SANTA_PLAYER_REQUIREMENT) return;
-        if (cookiesEaten < 16) {
-            if (stack.is(Items.COOKIE)) cookiesEaten++;
-        } else if (stack.is(Items.MILK_BUCKET) && milkDrunk < 3 && ++milkDrunk == 3) {
+        SubstituteSantaProgress progress = WinterAttachments.SUBSTITUTE_SANTA.get(self);
+        if (!WinterGoal.SUBSTITUTE_SANTA.canProgress(self)
+                || progress.diamondRecipients().size() < SUBSTITUTE_SANTA_PLAYER_REQUIREMENT) return;
+
+        if (progress.cookiesEaten() < 16) {
+            if (stack.is(Items.COOKIE)) WinterAttachments.SUBSTITUTE_SANTA.update(self, SubstituteSantaProgress::withCookieEaten);
+        } else if (stack.is(Items.MILK_BUCKET)
+                && progress.milkDrunk() < 3
+                && WinterAttachments.SUBSTITUTE_SANTA.update(self, SubstituteSantaProgress::withMilkDrunk).milkDrunk() == 3) {
             WinterGoal.SUBSTITUTE_SANTA.queueUnlock(self);
         }
     }
@@ -572,7 +590,7 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
         if (!stack.is(Items.GOLDEN_DANDELION)) return;
         if (target instanceof Wolf wolf && wolf.isBaby() && wolf.hasCustomName() && wolf.isOwnedBy(self)) {
             WinterGoal.PUPPY.queueUnlock(self);
-        } else if (target instanceof PolarBear bear && bear.isBaby() && bear.hasCustomName() && isNamed(bear, "Santa")) {
+        } else if (target instanceof Fox fox && fox.getVariant() == Fox.Variant.SNOW && fox.isBaby() && fox.hasCustomName() && isNamed(fox, "Santa")) {
             WinterGoal.SANTA_BABY.queueUnlock(self);
         } else if (target instanceof Sniffer sniffer && sniffer.isBaby()) {
             WinterGoal.HIPPOPOTAMUS.queueUnlock(self);
@@ -587,7 +605,9 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
     @Override
     public void clover$onNoteBlockPunched(BlockState state) {
         if (state.getValue(NoteBlock.INSTRUMENT) != NoteBlockInstrument.BELL || !WinterGoal.JINGLE_BELL_ROCK.canProgress(self)) return;
-        if (noteBlockPunches < 25 && ++noteBlockPunches == 25) WinterGoal.JINGLE_BELL_ROCK.queueUnlock(self);
+        if (WinterAttachments.NOTE_BLOCK_PUNCH_COUNTER.get(self) < 25
+                && WinterAttachments.NOTE_BLOCK_PUNCH_COUNTER.update(self, old -> old + 1) == 25)
+            WinterGoal.JINGLE_BELL_ROCK.queueUnlock(self);
     }
 
     @Override
@@ -601,7 +621,8 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
 
     @Override
     public void clover$onShelfUsed(BlockPos shelfPos) {
-        if (!shelfPos.equals(elfShelfPos)) return;
+        Optional<BlockPos> elfShelfPos = WinterAttachments.ELF_SHELF_POS.get(self);
+        if (elfShelfPos.isEmpty() || !shelfPos.equals(elfShelfPos.get())) return;
         if (!isOxidizedStatue(level().getBlockState(shelfPos.above()))) return;
         if (level().getBlockEntity(shelfPos) instanceof ShelfBlockEntity shelf
                 && shelf.getItems().stream().noneMatch(ItemStack::isEmpty)) {

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-18T17:10:48.06437989	Clover/Clover Structures
+// 1.21.1	2026-12-20T14:53:46.205929824	Clover/Clover Structures
 5f7d2283640f872863853a741ff1eed1ab539958 data/clover/worldgen/structure/barn.json
 9081cfd69e23ac557306e436423831416d3402b3 data/clover/worldgen/structure_set/lightningtree.json
 734fab6ab5192bcb130ae89d39341164a6fd9d21 data/clover/worldgen/template_pool/wagon.json
@@ -8,8 +8,8 @@ c569f7cfeaa5c1d5bc391bf6ea63b0945183d122 data/clover/worldgen/structure_set/ston
 d208f2f86c3b49297e1221515a59209b62379b06 data/clover/worldgen/structure_set/berrycabin.json
 5e4dd02d540f7d980a1cccbc3ec1390eee9cd968 data/clover/worldgen/template_pool/haystorage.json
 7c4a1724eaa2d1ab85cf864f44d35b4ff9630abe data/clover/worldgen/template_pool/lightningtree.json
-f4ff4e248d5b3f5c0e08f42d18ca7a56b3d9f2d3 data/clover/worldgen/structure_set/greenhouse.json
 8cb5a3f002f6ac58395592ef8b9c59dfbb68fd31 data/clover/worldgen/structure_set/haystorage.json
+f4ff4e248d5b3f5c0e08f42d18ca7a56b3d9f2d3 data/clover/worldgen/structure_set/greenhouse.json
 fa56b3d28dc09d0968b3cfde02d2143573931245 data/clover/worldgen/structure/greenhouse.json
 03b809047da12aeac6b6c0180d0699072de67a2e data/clover/worldgen/structure/haystorage.json
 6ec1df12303f722de5696df92fc4ca07139d9670 data/clover/worldgen/structure/wagon.json

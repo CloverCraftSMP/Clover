@@ -5,6 +5,7 @@ package com.clovercraftsmp.clover;
 *///?}
 
 import com.clovercraftsmp.clover.advancement.SeasonalAdvancements;
+import com.clovercraftsmp.clover.advancement.WinterAttachments;
 import com.clovercraftsmp.clover.companion.CcbotClient;
 import com.clovercraftsmp.clover.config.CloverConfig;
 import com.clovercraftsmp.clover.networking.ClientboundRemoveNoSleepPacket;
@@ -34,6 +35,8 @@ public class Clover implements ModInitializer {
         if (!CloverConfig.HANDLER.load()) {
             Clover.LOGGER.error("Config failed to load!");
         }
+
+        WinterAttachments.init();
 
         boolean isServer = FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER;
 
