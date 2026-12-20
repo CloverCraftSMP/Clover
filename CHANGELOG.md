@@ -3,6 +3,11 @@
 ## [Unreleased]
 ### Added
 ### Fixed
+### Changed
+
+## [4.1.4] - 2026-12-20
+### Added
+### Fixed
 - Most winter advancement progress now persists between sessions (relogs and deaths)
 ### Changed
 - Substitute Santa no longer has to be completed in one play session
