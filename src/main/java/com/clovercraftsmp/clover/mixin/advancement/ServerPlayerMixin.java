@@ -51,6 +51,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -151,11 +152,13 @@ public abstract class ServerPlayerMixin extends Player implements AdvancementDuc
 
         if (self.tickCount % 5 == 0) {
             if (WinterGoal.TWELVE_DAYS.canProgress(self)
-                    && (getShoulderParrotLeft().isPresent() || getShoulderParrotRight().isPresent())
                     && getOffhandItem().is(Items.TURTLE_EGG) && getOffhandItem().getCount() == 2
-                    && getMainHandItem().is(Items.GOLD_INGOT) && getMainHandItem().getCount() == 5
-                    && level().getEntitiesOfClass(Chicken.class, getBoundingBox().inflate(8.0), c -> c.distanceToSqr(this) <= 64.0).size() >= 3) {
-                WinterGoal.TWELVE_DAYS.queueUnlock(self);
+                    && getMainHandItem().is(Items.GOLD_INGOT) && getMainHandItem().getCount() == 5) {
+                List<Chicken> chickens = level().getEntitiesOfClass(Chicken.class, getBoundingBox().inflate(8.0), c -> c.distanceToSqr(self) <= 64.0);
+                if (chickens.size() >= 4
+                && chickens.stream().anyMatch(c -> c.onGround() && c.getBlockStateOn().is(BlockTags.LEAVES))) {
+                    WinterGoal.TWELVE_DAYS.queueUnlock(self);
+                }
             }
 
             // Here Comes Santa Claus

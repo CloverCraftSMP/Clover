@@ -66,7 +66,7 @@ public class CloverAdvancementProvider extends FabricAdvancementProvider {
                 .then(WinterGoal.PUPPY.id, Items.WOLF_SPAWN_EGG, "A Puppy for Christmas", "Name your puppy and feed it a golden dandelion.")
                 .then(WinterGoal.SANTA_BABY.id, Items.FOX_SPAWN_EGG, "Santa Baby", "Use a golden dandelion on a baby snow fox named 'Santa'.")
                 .then(WinterGoal.HIPPOPOTAMUS.id, Items.MOSS_BLOCK, "I Want a Hippopotamus for Christmas (but I'll settle for a sniffer)", "Use a golden dandelion on a snifflet.")
-                .then(WinterGoal.TWELVE_DAYS.id, Items.FEATHER, "The Twelve Days of Christmas", "Shoulder a parrot, have at least 3 chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.TWELVE_DAYS.id, Items.FEATHER, "The Twelve Days of Christmas", "Have a chicken on leaves plus at least 3 more chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.", AdvancementType.CHALLENGE);
 
         new Chain(consumer, Season.WINTER, year, winter)
                 .then(WinterGoal.SLEIGH_RIDE.id, Items.SPRUCE_BOAT, "Sleigh Ride", "Share an ice boat ride with someone to a spot at least 500 blocks from where you started, without leaving the ice.")

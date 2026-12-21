@@ -7,7 +7,7 @@
   },
   "display": {
     "description": {
-      "fallback": "Shoulder a parrot, have at least 3 chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.",
+      "fallback": "Have a chicken on leaves plus at least 3 more chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.",
       "translate": "advancements.clover.seasonal.winter_2026.twelve_days.description"
     },
     "frame": "challenge",
