@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 ### Added
+### Fixed
+### Changed
+
+## [4.1.6] - 2026-12-27
+### Added
 - End city chests now have a 15% chance of Mending per chest
 - Seasonal challenge advancements now give an I.O.U. upon completion
 - "Happy Holidays!" advancement for completing every other winter advancement
