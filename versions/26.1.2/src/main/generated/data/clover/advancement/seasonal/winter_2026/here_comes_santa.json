@@ -24,5 +24,10 @@
       "granted"
     ]
   ],
+  "rewards": {
+    "loot": [
+      "clover:advancement_reward/seasonal/winter_2026/here_comes_santa"
+    ]
+  },
   "sends_telemetry_event": true
 }

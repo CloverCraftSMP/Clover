@@ -1,0 +1,33 @@
+{
+  "parent": "clover:seasonal/winter_2026/root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "fallback": "Complete every other winter advancement!",
+      "translate": "advancements.clover.seasonal.winter_2026.happy_holidays.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "fallback": "Happy Holidays!",
+      "translate": "advancements.clover.seasonal.winter_2026.happy_holidays.title"
+    }
+  },
+  "requirements": [
+    [
+      "granted"
+    ]
+  ],
+  "rewards": {
+    "loot": [
+      "clover:advancement_reward/seasonal/winter_2026/happy_holidays"
+    ]
+  },
+  "sends_telemetry_event": true
+}

@@ -22,8 +22,10 @@ public class CloverDataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(StructureProvider::new);
         pack.addProvider(CloverBlockTagProvider::new);
         pack.addProvider(CloverEntityLootProvider::new);
-        //? if >= 26.1
+        //? if >= 26.1 {
         pack.addProvider(CloverAdvancementProvider::new);
+        pack.addProvider(CloverAdvancementLootProvider::new);
+        //? }
     }
 
     @Override

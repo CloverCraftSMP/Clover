@@ -28,6 +28,8 @@ public final class SeasonalAdvancements {
             if (server.getTickCount() % CHECK_INTERFAL_TICKS != 0) return;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 unlockActiveSeasons(server, player);
+                //? if >= 26.1
+                WinterGoal.checkAllComplete(player);
             }
         });
     }

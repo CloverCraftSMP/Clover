@@ -36,50 +36,52 @@ public class CloverAdvancementProvider extends FabricAdvancementProvider {
                 "Winter Season " + year, "The " + year + " winter holidays on CloverCraft.",
                 Identifier.withDefaultNamespace("block/snow"));
 
+        new Chain(consumer, Season.WINTER, year, winter)
+                .then(WinterGoal.HAPPY_HOLIDAYS);
+
         Chain weather = new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.LET_IT_SNOW.id, Items.GLASS, "Let it snow!", "Watch snow fall through a window in a biome where snow collects.")
-                .then(WinterGoal.WINTER_WONDERLAND.id, Items.BLUE_ICE, "Winter Wonderland", "Stay outside while it's snowing for 5 minutes straight in a biome where snow collects.");
+                .then(WinterGoal.LET_IT_SNOW).then(WinterGoal.WINTER_WONDERLAND);
 
         new Chain(consumer, Season.WINTER, year, weather.last())
-                .then(WinterGoal.BLUE_CHRISTMAS.id, Items.BLUE_ICE, "Blue Christmas", "Sprint across 500 blocks of blue ice.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.BLUE_CHRISTMAS);
 
-        weather.then(WinterGoal.SNOWED_IN.id, Items.SNOW_BLOCK, "Snowed In", "Sleep in a bed while it's snowing outside in a biome where snow collects.")
-                .then(WinterGoal.ITS_COLD_OUTSIDE.id, Items.PACKED_ICE, "Baby It's Cold Outside", "Stay inside a building in a biome where snow collects for 10 minutes straight.")
-                .then(WinterGoal.LET_IT_GO.id, Items.POWDER_SNOW_BUCKET, "Let It Go", "Take freezing damage and then stand within 5 blocks of a lit campfire.")
-                .then(WinterGoal.SILENT_NIGHT.id, Items.LIGHT_GRAY_WOOL, "Silent Night", "Stay awake for an entire night without hearing a hostile mob.", AdvancementType.CHALLENGE);
-
-        new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.CHRISTMAS_TREE.id, Items.SPRUCE_SAPLING, "O Christmas Tree", "Grow a spruce tree using bone meal, place a block of glowstone on top, and then place 10 lanterns within 8 blocks of the base of the tree.")
-                .then(WinterGoal.DECK_HALLS.id, Items.SWEET_BERRIES, "Deck the Halls", "Place 12 red candles and 12 green candles, light all of them with flint and steel, and place 4 sweet berry bushes.")
-                .then(WinterGoal.ROCKING_AROUND_TREE.id, Items.JUKEBOX, "Rockin' Around the Christmas Tree", "Place a music disc in a jukebox within 10 blocks of a spruce tree with 3+ other players nearby.")
-                .then(WinterGoal.ELF_ON_THE_SHELF.id, Items.OXIDIZED_COPPER_GOLEM_STATUE, "Elf on the Shelf", "Let a copper golem oxidize until it becomes a statue, then place it on top of a shelf, and finally fill the shelf with 3 items.")
-                .then(WinterGoal.UP_ON_HOUSETOP.id, Items.DARK_OAK_PLANKS, "Up on the Housetop", "Fall off of a stair, fall at least 5 blocks, and land within 3 blocks of a campfire.", AdvancementType.CHALLENGE);
+        weather.then(WinterGoal.SNOWED_IN)
+                .then(WinterGoal.ITS_COLD_OUTSIDE)
+                .then(WinterGoal.LET_IT_GO)
+                .then(WinterGoal.SILENT_NIGHT);
 
         new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.JINGLE_BELL_ROCK.id, Items.NOTE_BLOCK, "Jingle Bell Rock", "Punch a bell-sound (gold block) note block 25 times.")
-                .then(WinterGoal.JINGLE_BELLS.id, Items.BELL, "Jingle Bells", "Ring a bell 100 times within 32 blocks of 5+ other players.")
-                .then(WinterGoal.CAMPFIRE_SONG_SONG.id, Items.CAMPFIRE, "The campfire song song", "Stand within 5 blocks of a lit campfire and within 16 blocks of 2+ other players for 1 minute.")
-                .then(WinterGoal.UNDER_MISTLETOE.id, Items.GLOW_BERRIES, "Under the Mistletoe", "Stand under glow berries (on a cave vine) within 2 blocks of another player also standing under glow berries, then look longingly at one another.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.CHRISTMAS_TREE)
+                .then(WinterGoal.DECK_HALLS)
+                .then(WinterGoal.ROCKING_AROUND_TREE)
+                .then(WinterGoal.ELF_ON_THE_SHELF)
+                .then(WinterGoal.UP_ON_HOUSETOP);
 
         new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.FROSTY_THE_SNOWMAN.id, Items.CARVED_PUMPKIN, "Frosty the Snowman", "Shear the pumpkin off a snow golem named Frosty.")
-                .then(WinterGoal.PUPPY.id, Items.WOLF_SPAWN_EGG, "A Puppy for Christmas", "Name your puppy and feed it a golden dandelion.")
-                .then(WinterGoal.SANTA_BABY.id, Items.FOX_SPAWN_EGG, "Santa Baby", "Use a golden dandelion on a baby snow fox named 'Santa'.")
-                .then(WinterGoal.HIPPOPOTAMUS.id, Items.MOSS_BLOCK, "I Want a Hippopotamus for Christmas (but I'll settle for a sniffer)", "Use a golden dandelion on a snifflet.")
-                .then(WinterGoal.TWELVE_DAYS.id, Items.FEATHER, "The Twelve Days of Christmas", "Have a chicken on leaves plus at least 3 more chickens within 8 blocks of you, and hold exactly 2 turtle eggs in your off-hand and exactly 5 gold ingots in your main hand, all at the same time.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.JINGLE_BELL_ROCK)
+                .then(WinterGoal.JINGLE_BELLS)
+                .then(WinterGoal.CAMPFIRE_SONG_SONG)
+                .then(WinterGoal.UNDER_MISTLETOE);
 
         new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.SLEIGH_RIDE.id, Items.SPRUCE_BOAT, "Sleigh Ride", "Share an ice boat ride with someone to a spot at least 500 blocks from where you started, without leaving the ice.")
-                .then(WinterGoal.POLAR_EXPRESS.id, Items.MINECART, "The Polar Express", "Enter a minecart in a biome where snow doesn't collect, exit it in a biome where it *does* collect at least 500 blocks away, then ring a bell.")
-                .then(WinterGoal.RUDOLPH.id, Items.REDSTONE_TORCH, "Rudolph the Red-Nosed Reindeer", "Hold a redstone torch while riding a levitating horse named 'Rudolph'.")
-                .then(WinterGoal.HERE_COMES_SANTA.id, Items.RED_HARNESS, "Here Comes Santa Claus", "Ride a happy ghast full of passengers above y=150 while someone else is within 64 blocks horizontally and at least 50 blocks below you.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.FROSTY_THE_SNOWMAN)
+                .then(WinterGoal.PUPPY)
+                .then(WinterGoal.SANTA_BABY)
+                .then(WinterGoal.HIPPOPOTAMUS)
+                .then(WinterGoal.TWELVE_DAYS);
 
         new Chain(consumer, Season.WINTER, year, winter)
-                .then(WinterGoal.NAUGHTY.id, Items.IRON_BLOCK, "Naughty...", "Get attacked by an iron golem.")
-                .then(WinterGoal.OR_NICE.id, Items.EMERALD, "...or nice.", "Cure a zombie villager.")
-                .then(WinterGoal.SUBSTITUTE_SANTA.id, Items.RED_BUNDLE, "Substitute Santa", "In order: Give a diamond to 10 other players, eat 16 cookies, and drink 3 buckets of milk.")
-                .then(WinterGoal.MERRY_CHRISTMAS.id, Items.NETHERITE_INGOT, "We Wish You a Merry Christmas...", "Give a netherite ingot to another player.")
-                .then(WinterGoal.HAPPY_NEW_YEAR.id, Items.FIREWORK_ROCKET, "...And a Happy New Year!", "Set off a firework rocket with a creeper face design at midnight (+- 1 IRL minute) on any Minecraft day in the Overworld.", AdvancementType.CHALLENGE);
+                .then(WinterGoal.SLEIGH_RIDE)
+                .then(WinterGoal.POLAR_EXPRESS)
+                .then(WinterGoal.RUDOLPH)
+                .then(WinterGoal.HERE_COMES_SANTA);
+
+        new Chain(consumer, Season.WINTER, year, winter)
+                .then(WinterGoal.NAUGHTY)
+                .then(WinterGoal.OR_NICE)
+                .then(WinterGoal.SUBSTITUTE_SANTA)
+                .then(WinterGoal.MERRY_CHRISTMAS)
+                .then(WinterGoal.HAPPY_NEW_YEAR);
     }
 
     private static AdvancementHolder seasonRoot(
@@ -141,12 +143,21 @@ public class CloverAdvancementProvider extends FabricAdvancementProvider {
             this.out = out; this.season = season; this.year = year; this.last = root;
         }
 
-        Chain then(String name, ItemLike icon, String title, String desc) {
-            return then(name, icon, title, desc, AdvancementType.TASK);
-        }
-
-        Chain then(String name, ItemLike icon, String title, String desc, AdvancementType type) {
-            last = seasonal(out, last, season.advancement(year, name), icon, title, desc, type, null);
+        Chain then(WinterGoal goal) {
+            last = seasonal(
+                    out,
+                    last,
+                    season.advancement(year, goal.id),
+                    goal.displayIcon,
+                    goal.title,
+                    goal.description,
+                    goal.isChallenge ? AdvancementType.CHALLENGE : AdvancementType.TASK,
+                    goal.isChallenge ?
+                            AdvancementRewards.Builder.loot(
+                                    CloverAdvancementLootProvider.iouKey(Season.WINTER.advancement(year, goal.id))
+                            )
+                            : null
+            );
             return this;
         }
 

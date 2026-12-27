@@ -20,6 +20,13 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,6 +56,15 @@ public class Clover implements ModInitializer {
             ItemStackUtil.onEnchantmentRegistryReady(provider);
             //? if <=1.21.1
             //LootTableUtil.fixLootTables(resourceKey, builder);
+
+            if (resourceKey.equals(BuiltInLootTables.END_CITY_TREASURE)) {
+                builder.withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0f))
+                        .when(LootItemRandomChanceCondition.randomChance(0.15f))
+                        .add(LootItem.lootTableItem(Items.ENCHANTED_BOOK)
+                                .apply(new SetEnchantmentsFunction.Builder()
+                                        .withEnchantment(ItemStackUtil.MENDING, ConstantValue.exactly(1)))));
+            }
         });
 
         PayloadTypeRegistry.clientboundPlay().register(ClientboundSetAfkPacket.TYPE, ClientboundSetAfkPacket.CODEC);

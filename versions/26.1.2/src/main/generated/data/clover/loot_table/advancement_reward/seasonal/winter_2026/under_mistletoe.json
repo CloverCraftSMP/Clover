@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:advancement_reward",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "components": {
+                "minecraft:written_book_content": {
+                  "author": "CloverCraft Mod Team",
+                  "generation": 3,
+                  "pages": [
+                    {
+                      "raw": "You are hereby granted 1 (one) item reward for completing:\n\nUnder the Mistletoe (2026).\n\nPlease do not lose this book. You may redeem your reward by giving this book to any member of staff."
+                    }
+                  ],
+                  "resolved": true,
+                  "title": {
+                    "raw": "I.O.U."
+                  }
+                }
+              },
+              "function": "minecraft:set_components"
+            }
+          ],
+          "name": "minecraft:written_book"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
